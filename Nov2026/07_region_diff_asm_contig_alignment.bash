@@ -66,6 +66,7 @@ minimap2 -x asm5 -t 16 -DP \
 conda deactivate
 
 
-
-
+# conda activate samtools1.24
+# samtools faidx ~/data/Hoverflies/reference_genomes/scaffolded/idVolBomb13_ragtag/idVolBomb13_ragtag.fasta 1_RagTag:10000000-10500000 > idVolBomb13_plumata_10-10.5mb.fasta
+# conda deactivate
 
