@@ -43,12 +43,15 @@ ntsynt_viz.py \
 --normalize \
 --blocks ntSynt.k24.w1000.synteny_blocks.tsv \
 --fais $(basename $ASM1).fai $(basename $ASM2).fai \
---prefix ribbon_plot_$(basename $OUTDIR) \
+--prefix ribbon_plot2_$(basename $OUTDIR) \
 --target-genome $(basename $ASM2) \
---ribbon_adjust 0.15 \
+--ribbon_adjust 0.2 \
+--indel 1000 \
+--length 1000 \
+--seq_length 1000 \
 --scale 1000000 \
---height 70 \
---width 150
+--height 20 \
+--width 75
 
 #--no-arrow \
 # unload software
