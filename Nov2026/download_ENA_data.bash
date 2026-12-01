@@ -46,10 +46,17 @@ globus session show # to show my session information which was:
 ##  # registered new endpoint, id: 22a37fdf-e8db-11f1-b775-0effc68fde15
 ##  #setup completed successfully
 
-./globusconnectpersonal -status
+~/software_bin/globus_connect_personal/globusconnectpersonal-3.3.2/globusconnectpersonal -status
 
-~/software_bin/globus_connect_personal/globusconnectpersonal
+#~/software_bin/globus_connect_personal/globusconnectpersonal-3.3.2/globusconnectpersonal -start
 
+#Input a value for the Endpoint Name: LauraDean2
+#registered new endpoint, id: 614cd98c-ece7-11f1-99af-0affc602d875
+globus transfer \
+47772002-3e5b-4fd3-b97c-18cee38d6df2:/vol1/run/ERR142/ERR14220438/m84098_240124_155710_s2.hifi_reads.bc2071.bam \
+614cd98c-ece7-11f1-99af-0affc602d875:/gpfs01/home/mbzlld/data/Hoverflies/long_reads/m84098_240124_155710_s2.hifi_reads.bc2071.bam
+
+# first endpoint i made
 globus transfer \
 47772002-3e5b-4fd3-b97c-18cee38d6df2:/vol1/run/ERR142/ERR14220438/m84098_240124_155710_s2.hifi_reads.bc2071.bam \
 22a37fdf-e8db-11f1-b775-0effc68fde15:/gpfs01/home/mbzlld/data/Hoverflies/long_reads/m84098_240124_155710_s2.hifi_reads.bc2071.bam
