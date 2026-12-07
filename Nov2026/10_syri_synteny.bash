@@ -21,8 +21,8 @@ mkdir -p $OUTDIR
 cd $OUTDIR
 
 ASSEMBLY1=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/main_bomb_asm_chr1_1-30Mb.fasta
-ASSEMBLY2=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta
-
+#ASSEMBLY2=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta
+ASSEMBLY2=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
 
 # map the contigs to each other
 conda activate minimap2
