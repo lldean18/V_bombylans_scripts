@@ -10,7 +10,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=40g
-#SBATCH --time=100:00:00
+#SBATCH --time=48:00:00
 #SBATCH --output=/gpfs01/home/mbzlld/code_and_scripts/slurm_out_scripts/slurm-%x-%j.out
 
 ##  # install the latest version of mummer (4.0.1)
@@ -93,68 +93,68 @@ identify_rearrangements() {
         $PREFIX.filter.delta \
         > $PREFIX.coords
 
-#  # -f retains low quality and small alignments that would otherwise bw filtered out by syri
-#  # --hdrseq outputs highly diverged regions
-#      syri \
-#          -c $PREFIX.coords \
-#          -d $PREFIX.filter.delta \
-#          -r $TARGET \
-#          -q $QUERY \
-#          -f \
-#          --hdrseq \
-#          --prefix $PREFIX \
-#          --nc $SLURM_CPUS_PER_TASK
+# -f retains low quality and small alignments that would otherwise bw filtered out by syri
+# --hdrseq outputs highly diverged regions
+    syri \
+        -c $PREFIX.coords \
+        -d $PREFIX.filter.delta \
+        -r $TARGET \
+        -q $QUERY \
+        -f \
+        --hdrseq \
+        --prefix ${PREFIX}_ \
+        --nc $SLURM_CPUS_PER_TASK
 }
 
-#conda activate syri_1.8.2
+conda activate syri_new
 
 #####################################################################
 ### mapping just the first bit of the scaffolded chr1's to each other
 #####################################################################
 
-identify_rearrangements \
-    Bomb4_vs_Plum13_chr1_1-30Mb_alignment \
-    idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta \
-    idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
-
-identify_rearrangements \
-    MainBomb_vs_Bomb4_chr1_1-30Mb_alignment \
-    main_bomb_asm_chr1_1-30Mb.fasta \
-    idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta
-
-identify_rearrangements \
-    MainBomb_vs_Plum13_chr1_1-30Mb_alignment \
-    main_bomb_asm_chr1_1-30Mb.fasta \
-    idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
-
-##  # testing
-##      nucmer \
-##          --threads=4 \
-##          --prefix=Bomb4_vs_Plum13_chr1_1-30Mb_alignment \
-##          --maxmatch \
-##          idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta \
-##          idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
+# hashing out the ones that have completed successfully
+##  identify_rearrangements \
+##      Bomb4_vs_Plum13_chr1_1-30Mb_alignment \
+##      idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta \
+##      idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
 ##  
-##  #        --breaklen=500 \
+##  identify_rearrangements \
+##      MainBomb_vs_Bomb4_chr1_1-30Mb_alignment \
+##      main_bomb_asm_chr1_1-30Mb.fasta \
+##      idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta
+##  
+##  identify_rearrangements \
+##      MainBomb_vs_Plum13_chr1_1-30Mb_alignment \
+##      main_bomb_asm_chr1_1-30Mb.fasta \
+##      idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
+
+identify_rearrangements \
+    AltHap_vs_MainBomb_chr1_1-30Mb_alignment \
+    AltHap_scaf_chr1_1-30Mb.fasta \
+    main_bomb_asm_chr1_1-30Mb.fasta
+
 ##############################################
 ### mapping just the key contigs to each other
 ##############################################
 
-identify_rearrangements \
-    Bomb4_vs_Plum13_key_contig_alignment \
-    idVolBomb4_bomb_key_contigs.fasta \
-    idVolBomb13_plumata_key_contigs.fasta
+# hashing this one out because it ran already
+##  identify_rearrangements \
+##      Bomb4_vs_Plum13_key_contig_alignment \
+##      idVolBomb4_bomb_key_contigs.fasta \
+##      idVolBomb13_plumata_key_contigs.fasta
 
-identify_rearrangements \
-    MainBomb_vs_Bomb4_key_contig_alignment \
-    main_bomb_asm_chr1_1-30Mb.fasta \
-    idVolBomb4_bomb_key_contigs.fasta
+# hashing these two out because syri wont run for the key contigs
+##  identify_rearrangements \
+##      MainBomb_vs_Bomb4_key_contig_alignment \
+##      main_bomb_asm_chr1_1-30Mb.fasta \
+##      idVolBomb4_bomb_key_contigs.fasta
+##  
+##  identify_rearrangements \
+##      MainBomb_vs_Plum13_key_contig_alignment \
+##      main_bomb_asm_chr1_1-30Mb.fasta \
+##      idVolBomb13_plumata_key_contigs.fasta
 
-identify_rearrangements \
-    MainBomb_vs_Plum13_key_contig_alignment \
-    main_bomb_asm_chr1_1-30Mb.fasta \
-    idVolBomb13_plumata_key_contigs.fasta
-
+# hashing this block out because I think it would take too long
 ##  ##################################################
 ##  ### mapping all of chr1 (scaffolded) to each other
 ##  ##################################################
