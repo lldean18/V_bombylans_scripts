@@ -16,9 +16,9 @@ OUTDIR=/Users/lauradean/Library/CloudStorage/OneDrive-TheUniversityofNottingham/
 mkdir -p $OUTDIR
 cd $OUTDIR
 
-PREFIX=Bomb4_vs_Plum13_key_contig_alignment
-ASSEMBLY1=idVolBomb4_bomb_key_contigs.fasta
-ASSEMBLY2=idVolBomb13_plumata_key_contigs.fasta
+PREFIX=AltHap_vs_main_chr1_1-30Mb_alignment
+ASSEMBLY1=AltHap_scaf_chr1_1-30Mb.fasta
+ASSEMBLY2=main_bomb_asm_chr1_1-30Mb.fasta
 
 # Run syri to find structural rearrangements between your assemblies
 # -f retains low quality and small alignments that would otherwise bw filtered out by syri
