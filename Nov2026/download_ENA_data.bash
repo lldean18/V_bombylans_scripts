@@ -9,23 +9,30 @@ mkdir -p /gpfs01/home/mbzlld/data/Hoverflies/long_reads
 
 # install globusconnectpersonal
 
-# from a login node setup your endpoint (ONLY DO THIS ONCE DO NOT RUN AGAIN IT WILL OVERWRITE ~/.globusonline)
-./globusconnectpersonal -setup # setup a new endpoint
-#Input a value for the Endpoint Name: LauraDean2
-#registered new endpoint, id: c49e33f3-ed70-11f1-b359-0effc68fde15
-#setup completed successfully
+##  # from a login node setup your endpoint (ONLY DO THIS ONCE DO NOT RUN AGAIN IT WILL OVERWRITE ~/.globusonline)
+##  ./globusconnectpersonal -setup # setup a new endpoint
+##  #Input a value for the Endpoint Name: LauraDean2
+##  #registered new endpoint, id: c49e33f3-ed70-11f1-b359-0effc68fde15
+##  #setup completed successfully
+
+PATH=/gpfs01/home/mbzlld/software_bin/globus_connect_personal/globusconnectpersonal-3.3.2:$PATH
 
 # start the connection in one shell
-./globusconnectpersonal -start # start the process
+globusconnectpersonal -start # start the process
 
 # check the status in a separate window
-./globusconnectpersonal -status # check the status of the connection in another window
+globusconnectpersonal -status # check the status of the connection in another window
 #Globus Online:   connected
 #Transfer Status: idle
 
 # launch globus to setup a transfer once the status says connected
 #conda create --name globus conda-forge::globus-cli
 conda activate globus
+
+# initiate a transfer
+globus transfer \
+47772002-3e5b-4fd3-b97c-18cee38d6df2:/vol1/run/ERR146/ERR14657961/m84093_240222_110753_s1.hifi_reads.bc2080.bam \
+c49e33f3-ed70-11f1-b359-0effc68fde15:/gpfs01/home/mbzlld/data/Hoverflies/long_reads/
 
 # initiate a transfer
 globus transfer \
