@@ -26,8 +26,12 @@ cd $OUTDIR
 #ASSEMBLY1=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/main_bomb_asm_chr1_1-30Mb.fasta
 #ASSEMBLY2=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta
 
-PREFIX=Bomb4_vs_Plum13_chr1_1-30Mb_alignment
-ASSEMBLY1=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta
+#PREFIX=Bomb4_vs_Plum13_chr1_1-30Mb_alignment
+#ASSEMBLY1=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta
+#ASSEMBLY2=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
+
+PREFIX=MainBomb_vs_Plum13_chr1_1-30Mb_alignment
+ASSEMBLY1=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/main_bomb_asm_chr1_1-30Mb.fasta
 ASSEMBLY2=/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
 
 # Run syri to find structural rearrangements between your assemblies
