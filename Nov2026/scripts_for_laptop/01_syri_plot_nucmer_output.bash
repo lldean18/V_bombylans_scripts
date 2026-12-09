@@ -8,6 +8,7 @@
 # setup env
 source $HOME/.zshrc
 #conda create --name syri -c bioconda syri=1.7.1 numpy=1.26.4
+#conda create -n syri-test -c conda-forge -c bioconda syri=1.7.1 numpy=1.26.4 "pandas<3"
 #conda create --name plotsr plotsr
 
 SLURM_CPUS_PER_TASK=1
@@ -27,7 +28,8 @@ ASSEMBLY2=idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
 # Run syri to find structural rearrangements between your assemblies
 # -f retains low quality and small alignments that would otherwise bw filtered out by syri
 # --hdrseq outputs highly diverged regions
-conda activate syri
+#conda activate syri
+conda activate syri-test
 syri \
     -c $PREFIX.coords \
     -d $PREFIX.filter.delta \
