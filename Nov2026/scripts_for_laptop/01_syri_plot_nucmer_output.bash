@@ -13,7 +13,7 @@ source $HOME/.zshrc
 
 SLURM_CPUS_PER_TASK=1
 
-OUTDIR=/Users/lauradean/Library/CloudStorage/OneDrive-TheUniversityofNottingham/BioinfTech/07_my_research/01_hoverflies/04_Nov26_analysis/syri
+OUTDIR=/Users/lauradean/Library/CloudStorage/OneDrive-TheUniversityofNottingham/BioinfTech/07_my_research/01_hoverflies/04_Nov26_analysis/syri/MainBomb_vs_Plum13
 mkdir -p $OUTDIR
 cd $OUTDIR
 
@@ -24,6 +24,13 @@ cd $OUTDIR
 PREFIX=MainBomb_vs_Plum13_chr1_1-30Mb_alignment
 ASSEMBLY1=main_bomb_asm_chr1_1-30Mb.fasta
 ASSEMBLY2=idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
+
+# copied only the files needed to the new dir as suggested by syri team in a similar githib issue
+# https://github.com/schneebergerlab/syri/issues/204
+cp ../$ASSEMBLY1 ./
+cp ../$ASSEMBLY2 ./
+cp ../${PREFIX}.coords ./
+cp ../${PREFIX}.filter.delta ./
 
 # fix the path in the .filter.delta file that was made on the HPC
 #cp MainBomb_vs_Plum13_chr1_1-30Mb_alignment.filter.delta MainBomb_vs_Plum13_chr1_1-30Mb_alignment.filter.delta.backup
