@@ -5,7 +5,7 @@
 # script to perform fine-scale alignments with mummer
 
 # setup env on Mac
-source $HOME/.zprofile
+source $HOME/.zshrc
 #brew install mummer
 CORES=4
 
