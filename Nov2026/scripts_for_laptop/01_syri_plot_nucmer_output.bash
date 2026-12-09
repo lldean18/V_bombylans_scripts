@@ -25,6 +25,10 @@ PREFIX=MainBomb_vs_Plum13_chr1_1-30Mb_alignment
 ASSEMBLY1=main_bomb_asm_chr1_1-30Mb.fasta
 ASSEMBLY2=idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
 
+# fix the path in the .filter.delta file that was made on the HPC
+#cp MainBomb_vs_Plum13_chr1_1-30Mb_alignment.filter.delta MainBomb_vs_Plum13_chr1_1-30Mb_alignment.filter.delta.backup
+#sed -i MainBomb_vs_Plum13_chr1_1-30Mb_alignment.filter.delta.back 's|/gpfs01/home/mbzlld/data/Hoverflies/Nov26/nucmer/|/Users/lauradean/Library/CloudStorage/OneDrive-TheUniversityofNottingham/BioinfTech/07_my_research/01_hoverflies/04_Nov26_analysis/syri/|g' MainBomb_vs_Plum13_chr1_1-30Mb_alignment.filter.delta
+
 # Run syri to find structural rearrangements between your assemblies
 # -f retains low quality and small alignments that would otherwise bw filtered out by syri
 # --hdrseq outputs highly diverged regions
