@@ -10,15 +10,19 @@ source $HOME/.zshrc
 #conda create --name syri -c bioconda syri=1.7.1 numpy=1.26.4
 #conda create --name plotsr plotsr
 
-SLURM_CPUS_PER_TASK=4
+SLURM_CPUS_PER_TASK=1
 
 OUTDIR=/Users/lauradean/Library/CloudStorage/OneDrive-TheUniversityofNottingham/BioinfTech/07_my_research/01_hoverflies/04_Nov26_analysis/syri
 mkdir -p $OUTDIR
 cd $OUTDIR
 
-PREFIX=AltHap_vs_main_chr1_1-30Mb_alignment
-ASSEMBLY1=AltHap_scaf_chr1_1-30Mb.fasta
-ASSEMBLY2=main_bomb_asm_chr1_1-30Mb.fasta
+#PREFIX=AltHap_vs_main_chr1_1-30Mb_alignment
+#ASSEMBLY1=AltHap_scaf_chr1_1-30Mb.fasta
+#ASSEMBLY2=main_bomb_asm_chr1_1-30Mb.fasta
+
+PREFIX=MainBomb_vs_Plum13_chr1_1-30Mb_alignment
+ASSEMBLY1=main_bomb_asm_chr1_1-30Mb.fasta
+ASSEMBLY2=idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
 
 # Run syri to find structural rearrangements between your assemblies
 # -f retains low quality and small alignments that would otherwise bw filtered out by syri
