@@ -7,7 +7,7 @@
 # setup env on Mac
 source $HOME/.zshrc
 #brew install mummer
-CORES=4
+CORES=6
 
 OUTDIR=/Users/lauradean/Library/CloudStorage/OneDrive-TheUniversityofNottingham/BioinfTech/07_my_research/01_hoverflies/04_Nov26_analysis/syri
 mkdir -p $OUTDIR
@@ -31,7 +31,7 @@ identify_rearrangements() {
     TARGET=$1
     QUERY=$2
     PART=${QUERY##*ptg}
-    PART=${PART%.*}
+    PART=ptg${PART%.*}
     PREFIX=${TARGET%%_*}_vs_${QUERY%%_*}_${PART}_alignment
     echo "running for $PREFIX"
     nucmer \
@@ -60,7 +60,7 @@ identify_rearrangements() {
         --nc $CORES
 }
 
-conda activate syri
+conda activate syri-test
 
 # loop over files and perform mapping for each one
 for FILE in "${FILES[@]}"
