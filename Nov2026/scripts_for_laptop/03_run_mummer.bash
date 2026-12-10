@@ -7,16 +7,16 @@
 # setup env on Mac
 source $HOME/.zshrc
 #brew install mummer
-CORES=6
+CORES=4
 
 OUTDIR=/Users/lauradean/Library/CloudStorage/OneDrive-TheUniversityofNottingham/BioinfTech/07_my_research/01_hoverflies/04_Nov26_analysis/syri
 mkdir -p $OUTDIR
 cd $OUTDIR
 
 # list files to loop over
+#idVolBomb13_plumata_ptg000176l_1.fa 
+#idVolBomb13_plumata_ptg000205l_2.fa 
 FILES=(
-idVolBomb13_plumata_ptg000176l_1.fa 
-idVolBomb13_plumata_ptg000205l_2.fa 
 idVolBomb13_plumata_ptg000018l_3.fa 
 idVolBomb4_bomb_ptg000089l_1.fa 
 idVolBomb4_bomb_ptg000607l_2.fa 
@@ -55,6 +55,7 @@ identify_rearrangements() {
         -r $TARGET \
         -q $QUERY \
         -f \
+        --nosnp \
         --hdrseq \
         --prefix ${PREFIX}_ \
         --nc $CORES
