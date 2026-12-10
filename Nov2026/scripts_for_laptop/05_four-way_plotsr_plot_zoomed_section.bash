@@ -46,7 +46,7 @@ plotsr \
     --sr ${PREFIX3}_syri.out \
     --markers markers.bed \
     --cfg base.cfg \
-    --reg main:chr1_1to30Mb:6500000-11500000 \
+    --reg main:chr1_1to30Mb:7500000-11000000 \
     -H 13 \
     -W 20 \
     -f 16 \
