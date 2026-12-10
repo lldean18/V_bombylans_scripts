@@ -47,6 +47,7 @@ syri \
     -r $ASSEMBLY1 \
     -q $ASSEMBLY2 \
     -f \
+    --nosnp \
     --hdrseq \
     --prefix ${PREFIX}_ \
     --dir ./ \
