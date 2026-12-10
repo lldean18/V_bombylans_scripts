@@ -35,6 +35,10 @@ plotsr \
     --sr ${PREFIX1}_syri.out \
     --sr ${PREFIX2}_syri.out \
     --sr ${PREFIX3}_syri.out \
+    --markers markers.bed \
+    --cfg base.cfg \
+    -H 10 \
+    -W 30 \
     --genomes $(basename ${ASSEMBLY1%%_*})_$(basename ${ASSEMBLY2%%_*})_$(basename ${ASSEMBLY3%%_*})_$(basename ${ASSEMBLY4%%_*})_plotsr_list.txt \
     -o ${OUT_NAME}_plotsr_plot.png
 conda deactivate
