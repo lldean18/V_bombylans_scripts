@@ -39,6 +39,7 @@ plotsr \
     --cfg base.cfg \
     -H 10 \
     -W 30 \
+    -f 12 \
     --genomes $(basename ${ASSEMBLY1%%_*})_$(basename ${ASSEMBLY2%%_*})_$(basename ${ASSEMBLY3%%_*})_$(basename ${ASSEMBLY4%%_*})_plotsr_list.txt \
     -o ${OUT_NAME}_plotsr_plot.png
 conda deactivate
