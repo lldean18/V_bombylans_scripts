@@ -5,7 +5,7 @@
 # script to perform finer scale alignment between chr1 from the different asms to look for structural differences
 
 #SBATCH --job-name=nucmer_alignment
-#SBATCH --partition=defq
+#SBATCH --partition=hmemq
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
@@ -101,6 +101,7 @@ identify_rearrangements() {
         -r $TARGET \
         -q $QUERY \
         -f \
+        --nosnp \
         --hdrseq \
         --prefix ${PREFIX}_ \
         --nc $SLURM_CPUS_PER_TASK
@@ -127,11 +128,16 @@ conda activate syri_new
 ##      MainBomb_vs_Plum13_chr1_1-30Mb_alignment \
 ##      main_bomb_asm_chr1_1-30Mb.fasta \
 ##      idVolBomb13_plum_scaf_chr1_1-30Mb.fasta
+##  
+##  identify_rearrangements \
+##      AltHap_vs_MainBomb_chr1_1-30Mb_alignment \
+##      AltHap_scaf_chr1_1-30Mb.fasta \
+##      main_bomb_asm_chr1_1-30Mb.fasta
 
 identify_rearrangements \
-    AltHap_vs_MainBomb_chr1_1-30Mb_alignment \
-    AltHap_scaf_chr1_1-30Mb.fasta \
-    main_bomb_asm_chr1_1-30Mb.fasta
+    Plum13_vs_Bomb4_chr1_1-30Mb_alignment \
+    idVolBomb13_plum_scaf_chr1_1-30Mb.fasta \
+    idVolBomb4_bomb_scaf_chr1_1-30Mb.fasta
 
 ##############################################
 ### mapping just the key contigs to each other
